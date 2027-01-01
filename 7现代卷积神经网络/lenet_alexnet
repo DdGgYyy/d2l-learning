@@ -1,0 +1,49 @@
+digraph LeNet_AlexNet {
+	dpi=300 rankdir=BT splines=ortho
+	node [fillcolor=white fontname=SimHei fontsize=10 shape=box style=filled]
+	subgraph cluster_left {
+		label=LeNet
+		L0 [label="图片 (28 × 28)"]
+		L1 [label="5 × 5 卷积层 (6), 填充2"]
+		L2 [label="2 × 2 平均汇聚层, 步幅2"]
+		L3 [label="5 × 5 卷积层 (16)"]
+		L4 [label="2 × 2 平均汇聚层, 步幅2"]
+		L5 [label="全连接层 (120)"]
+		L6 [label="全连接层 (84)"]
+		L7 [label="全连接层 (10)"]
+		L0 -> L1
+		L1 -> L2
+		L2 -> L3
+		L3 -> L4
+		L4 -> L5
+		L5 -> L6
+		L6 -> L7
+	}
+	subgraph cluster_right {
+		label=AlexNet
+		A0 [label="图片 (3 × 224 × 224)"]
+		A1 [label="11 × 11 卷积层 (96), 步幅4"]
+		A2 [label="3 × 3 最大汇聚层, 步幅2"]
+		A3 [label="5 × 5 卷积层 (256), 填充2"]
+		A4 [label="3 × 3 最大汇聚层, 步幅2"]
+		A5 [label="3 × 3 卷积层 (384), 填充1"]
+		A6 [label="3 × 3 卷积层 (384), 填充1"]
+		A7 [label="3 × 3 卷积层 (256), 填充1"]
+		A8 [label="3 × 3 最大汇聚层, 步幅2"]
+		A9 [label="全连接层 (4096)"]
+		A10 [label="全连接层 (4096)"]
+		A11 [label="全连接层 (1000)"]
+		A0 -> A1
+		A1 -> A2
+		A2 -> A3
+		A3 -> A4
+		A4 -> A5
+		A5 -> A6
+		A6 -> A7
+		A7 -> A8
+		A8 -> A9
+		A9 -> A10
+		A10 -> A11
+	}
+	rank=same
+}

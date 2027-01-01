@@ -1,0 +1,16 @@
+digraph gru_gate {
+	fontsize=12 rankdir=LR
+	Xt [label=X_t shape=box]
+	Hprev [label="H_{t-1}" shape=box]
+	Rgate [label="σ
+重置门 R_t" fillcolor="#87ceeb" shape=box style=filled]
+	Zgate [label="σ
+更新门 Z_t" fillcolor="#87ceeb" shape=box style=filled]
+	Xt -> Rgate
+	Hprev -> Rgate
+	Xt -> Zgate
+	Hprev -> Zgate
+	fc [label="σ
+带激活函数的全连接层" shape=box]
+	fc -> fc [label="复制" arrowhead=none]
+}

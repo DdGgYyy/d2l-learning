@@ -1,0 +1,20 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Datasets downloaded by the notebooks (~96 MB)
+data/
+
+# Generated model / checkpoint artifacts
+*.params
+*.pth
+*.pt
+*.ckpt
+x-file

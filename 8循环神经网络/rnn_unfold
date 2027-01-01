@@ -1,0 +1,69 @@
+digraph RNN_unfold {
+	fontname=SimHei rankdir=LR
+	node [fontname=SimHei shape=box]
+	"Xt-1" [label="$X_{t-1}$"]
+	"phit-1" [label="$\phi$"]
+	"Ot-1" [label="$O_{t-1}$"]
+	"Ht-1" [label="$H_{t-1}$"]
+	"Xt-1" -> "phit-1"
+	"phit-1" -> "Ot-1"
+	"phit-1" -> "Ht-1"
+	Xt [label="$X_{t}$"]
+	phit [label="$\phi$"]
+	Ot [label="$O_{t}$"]
+	Ht [label="$H_{t}$"]
+	Xt -> phit
+	"Ht-1" -> phit
+	phit -> Ot
+	phit -> Ht
+	Xt1 [label="$X_{t+1}$"]
+	phit1 [label="$\phi$"]
+	Ot1 [label="$O_{t+1}$"]
+	Ht1 [label="$H_{t+1}$"]
+	Xt1 -> phit1
+	Ht -> phit1
+	phit1 -> Ot1
+	phit1 -> Ht1
+	in_label [label="输入" shape=plaintext]
+	h_label [label="隐状态" shape=plaintext]
+	out_label [label="输出层" shape=plaintext]
+	fc_label [label="带激活函数的
+全连接层" shape=plaintext]
+	c1 [label="复制" shape=plaintext]
+	c2 [label="复制" shape=plaintext]
+	c3 [label="连结" shape=plaintext]
+	{
+		rank=same
+		in_label
+		"Xt-1"
+		Xt
+		Xt1
+	}
+	{
+		rank=same
+		h_label
+		"Ht-1"
+		Ht
+		Ht1
+	}
+	{
+		rank=same
+		out_label
+		"Ot-1"
+		Ot
+		Ot1
+	}
+	{
+		rank=same
+		fc_label
+		"phit-1"
+		phit
+		phit1
+	}
+	{
+		rank=same
+		c1
+		c2
+		c3
+	}
+}
